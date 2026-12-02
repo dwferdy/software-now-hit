@@ -1,4 +1,0 @@
-open("file.py")          # default: read text ("r")
-open("file.py", "r")     # read text
-open("file.py", "w")     # write (hapus isi lama)
-open("file.py", "a")     # append (tambah di akhir)
