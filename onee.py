@@ -14,7 +14,25 @@
 # ==============================================
 
 # ------ INPUT: Read text from user ------
-text = "we are a good group"
+
+print("Enter your text (type END on a new line to finish):")
+
+text = ""
+lines_entered = 0
+
+while True:
+    line = input()
+
+    if line == "END":
+        break
+
+    if lines_entered == 0:
+        text = line
+    else:
+        text = text + "\n" + line
+
+    lines_entered += 1
+
 
 # ==============================================
 # TASK 1: Character Census (Dewa Putu Ferdi Yoga Pratama - S407781)
@@ -61,8 +79,6 @@ else:
 # TASK 2: Case and Vowel Breakdown (Thi Hong Nguyen - S407686)
 # ==============================================
 
-# ------ INPUT: Read text from user ------
-text = "we are a good group"
 
 # Initialise counters
 uppercase = 0
@@ -123,7 +139,7 @@ if o_count > highest_count:
 
 if u_count > highest_count:
     most_common = 'u'
-    highes_count = u_count
+    highest_count = u_count
 
 if vowels == 0:
     most_common = 'None'
