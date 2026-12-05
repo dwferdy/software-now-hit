@@ -13,37 +13,62 @@
 # Task 4: Line and Sentence Analysis
 # ==============================================
 
-# ------ INPUT: Read text from user ------
-text = "we are a good group"
+# INPUT: Read one or more lines of text
+
+print("Enter your text (type END on a new line to finish):")
+
+text = ""
+lines_entered = 0
+
+while True:
+    line = input()
+
+    if line == "END":
+        break
+
+    if lines_entered == 0:
+        text = line
+    else:
+        text = text + "\n" + line
+
+    lines_entered += 1
 
 # ==============================================
-# TASK 1: Character Census (Dewa Putu Ferdi Yoga Pratama - S407781)
+# TASK 1: Character Census - Dewa Putu Ferdi Yoga Pratama - S407781
 # ==============================================
 
+# Initialise counters
 total      = 0
 letters    = 0
 digits     = 0
 whitespace = 0
 other     = 0
 
+# Scan the text one character at a time
 for char in text:
+
+    # 1. Count total characters
     total += 1
+
+    # 2. Count letters (a-z, A-Z)
     if 'a' <= char <= 'z' or 'A' <= char <= 'Z':
         letters += 1
+
+    # 3. Count digits (0-9)   
     elif '0' <= char <= '9':
         digits += 1
+
+    # 4. Count whitespace characters
     elif char == ' ' or char == '\t' or char == '\n':
         whitespace += 1
+
+    # 5. Count other characters
     else:
         other += 1
 
-# Print the original text
-
-print("text:", text)
-
 # Print Task 1 report
-
-print("\nTask 1: Character census")
+print()
+print("===== TASK 1: CHARACTER CENSUS =====")
 print("Total characters :", total)
 print("Letters          :", letters)
 print("Digits           :", digits)
@@ -58,7 +83,7 @@ else:
     print("Self-check: FAILED")
 
 # ==============================================
-# TASK 2: Case and Vowel Breakdown (Thi Hong Nguyen - S407686)
+# TASK 2: Case and Vowel Breakdown - Thi Hong Nguyen - S407686
 # ==============================================
 
 # ------ INPUT: Read text from user ------
@@ -86,8 +111,10 @@ for char in text:
     elif 'a' <= char <= 'z':
         lowercase += 1
 
-    # 2. Count vowels and consonants
+    # Check whether the character is a letter
     if 'a' <= char <= 'z' or 'A' <= char <= 'Z':
+
+        # 2. Count vowels
         if char in 'aeiouAEIOU':
             vowels +=1
 
@@ -102,10 +129,14 @@ for char in text:
                 o_count += 1
             elif char == 'u' or char == 'U':
                 u_count += 1
+
+        # Count consonants
         else:
             consonants += 1
 
 # 4. Find the most common vowel
+ # Compare in a, e, i, o, u order
+
 most_common = 'a'
 highest_count = a_count
 
@@ -125,6 +156,7 @@ if u_count > highest_count:
     most_common = 'u'
     highes_count = u_count
 
+# Handle text containing no vowels
 if vowels == 0:
     most_common = 'None'
 
@@ -135,7 +167,8 @@ else:
     vowel_percentage = 0
 
 # Print task 2 report
-print("\nTask 2: CASE AND VOWEL BREAKDOWN")
+print()
+print("===== TASK 2: CASE AND VOWEL BREAKDOWN =====")
 print("Uppercase letters :", uppercase)
 print("Lowercase letters :", lowercase)
 print("Vowels            :", vowels)
