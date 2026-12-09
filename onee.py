@@ -86,8 +86,6 @@ else:
 # TASK 2: Case and Vowel Breakdown - Thi Hong Nguyen - S407686
 # ==============================================
 
-# ------ INPUT: Read text from user ------
-text = "we are a good group"
 
 # Initialise counters
 uppercase = 0
@@ -184,7 +182,7 @@ print(f"Vowel percentage : {vowel_percentage:.1f}%")
 
 
 # ============================================================
-# TASK 3: WORD STATISTICS - Nethini Wickramaarachchi - s410267
+# TASK 3: WORD STATISTICS - Nethini Wickramaarachchi - S410267
 # ============================================================
 
 # Initialising variables
