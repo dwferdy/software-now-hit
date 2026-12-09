@@ -211,14 +211,16 @@ while index <= len(text):
         char = ""
 
     # Check whether the character is a letter
-    is_letter = char.isalpha()
+    is_letter = 'a' <= char <= 'z' or 'A' <= char <= 'Z'
 
     # Check whether apostrophe is between two letters
     valid_apostrophe = False  # Initially assume current character is not a valid apostrophe
 
     if char == "'" and index > 0 and index < len(text) - 1:
-        if (text[index - 1].isalpha() and  # Checking the character before the apostrophe
-                text[index + 1].isalpha()):  # Checking the character after the apostrophe
+        if (('a' <= text[index - 1] <= 'z' or 
+             'A' <= text[index - 1] <= 'Z') and # Checking the character before the apostrophe
+             ('a' <= text[index + 1] <= 'z' or 
+              'A' <= text[index + 1] <= 'Z')):  # Checking the character after the apostrophe
             valid_apostrophe = True  # if both are letters that is a valid apostrophe
 
     # Build the current word
