@@ -295,7 +295,7 @@ non_empty_lines     = 0
 longest_line_number = 0
 longest_line_length = 0
 
-if len(text) > 0:                      # immediate END means zero lines
+if len(text) > 0:                      
     current_length   = 0               # characters in the current line
     current_has_text = False           # line has a non-whitespace char?
     line_number      = 1
